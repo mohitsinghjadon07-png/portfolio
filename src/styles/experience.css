@@ -58,3 +58,29 @@ body:has(.experience-home)::after {
 .experience-home h3 {
   line-height: 1.1;
 }
+/* Responsive layout correction */
+@media (max-width: 900px) {
+  .exp-scene,
+  .exp-scene:last-child {
+    min-height: auto;
+    margin-bottom: 0;
+    perspective: none;
+  }
+
+  .exp-panel {
+    position: relative;
+    top: auto;
+    height: auto;
+    min-height: 100svh;
+    overflow: visible;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .about-exp,
+  .work-exp,
+  .contact-exp {
+    height: auto;
+    min-height: 100svh;
+  }
+}
