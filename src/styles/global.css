@@ -425,11 +425,10 @@ html {
 }
 
 /* Accessibility */
-@media(prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   body::after {
     opacity: 0.2;
   }
-}
 
   .reveal-zoom {
     transform: none !important;
