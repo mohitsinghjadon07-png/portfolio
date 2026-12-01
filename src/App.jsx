@@ -19,34 +19,21 @@ import NotFound from './pages/NotFound/NotFound'
 export default function App() {
   const location = useLocation()
   const [loading, setLoading] = useState(true)
-
+  const isExperienceHome = location.pathname === '/'
   useEffect(() => {
-    const t = setTimeout(() => setLoading(false), 1500)
-    return () => clearTimeout(t)
+    const timer = setTimeout(() => setLoading(false), 1500)
+    return () => clearTimeout(timer)
   }, [])
-
-  return (
-    <MotionConfig reducedMotion="user">
+  return <MotionConfig reducedMotion="user">
+    {isExperienceHome ? <Home /> : <>
       <Preloader show={loading} />
       {!loading && <IntroScreen />}
-      <ParticleBackground />
-      <CursorGlow />
-      <ScrollProgress />
-      <ScrollToTop />
-      <Navbar />
-      <main>
-        <AnimatePresence mode="wait">
-          <Routes location={location} key={location.pathname}>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/resume" element={<Resume />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </AnimatePresence>
-        <Footer />
-      </main>
-    </MotionConfig>
-  )
+      <ParticleBackground /><CursorGlow /><ScrollProgress /><ScrollToTop /><Navbar />
+      <main><AnimatePresence mode="wait"><Routes location={location} key={location.pathname}>
+        <Route path="/" element={<Home />} /><Route path="/about" element={<About />} />
+        <Route path="/projects" element={<Projects />} /><Route path="/resume" element={<Resume />} />
+        <Route path="/contact" element={<Contact />} /><Route path="*" element={<NotFound />} />
+      </Routes></AnimatePresence><Footer /></main>
+    </>}
+  </MotionConfig>
 }
