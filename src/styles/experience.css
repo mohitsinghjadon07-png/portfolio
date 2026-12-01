@@ -1866,6 +1866,39 @@ body {
   }
 }
 
+.piano-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: #a4ad91;
+  font: 7px var(--exp-mono);
+  letter-spacing: .1em;
+}
+
+.piano-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--exp-acid);
+  box-shadow: 0 0 10px var(--exp-acid);
+  animation: soundPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes soundPulse {
+  50% {
+    opacity: .35;
+    box-shadow: 0 0 2px var(--exp-acid);
+  }
+}
+
+.piano-key.is-active {
+  outline: 2px solid var(--exp-acid);
+  outline-offset: 3px;
+  filter: brightness(1.15);
+  box-shadow: 0 0 24px rgba(216,255,98,.5);
+}
+
 /* Remove old pixel overlay from this homepage */
 body:has(.experience-home)::after {
   display: none;
