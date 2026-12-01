@@ -1898,7 +1898,85 @@ body {
   filter: brightness(1.15);
   box-shadow: 0 0 24px rgba(216,255,98,.5);
 }
+/* =========================================
+   ANIME.JS MOTION SYSTEM
+========================================= */
 
+.anime-hero-char {
+  display: inline-block;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+}
+
+.anime-path-decoration {
+  position: fixed;
+  z-index: 0;
+  top: 15vh;
+  right: 3vw;
+  width: clamp(90px, 12vw, 160px);
+  height: auto;
+  color: rgba(185, 232, 138, 0.8);
+  opacity: 0.35;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.anime-path-decoration circle {
+  filter: drop-shadow(0 0 6px currentColor);
+}
+
+.hero-copy h1 {
+  perspective: 900px;
+}
+
+.project-node {
+  will-change: transform, opacity;
+}
+
+.project-card {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(185, 232, 138, 0.65);
+  box-shadow: 0 25px 80px -35px rgba(185, 232, 138, 0.22);
+}
+
+.principle {
+  transition:
+    border-color 0.3s ease,
+    padding-left 0.3s ease;
+}
+
+.principle:hover {
+  padding-left: 12px;
+  border-color: rgba(185, 232, 138, 0.5);
+}
+
+.line-link,
+.contact-cta,
+.availability {
+  transform-origin: center;
+  will-change: transform;
+}
+
+@media (max-width: 700px) {
+  .anime-path-decoration {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime-path-decoration {
+    display: none;
+  }
+
+  .anime-hero-char {
+    transform: none !important;
+  }
+}
 /* Remove old pixel overlay from this homepage */
 body:has(.experience-home)::after {
   display: none;
