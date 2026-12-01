@@ -1,4 +1,4 @@
-
+import AnimeMotion from '../../components/AnimeMotion/AnimeMotion'
 import { useEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import {
@@ -593,10 +593,23 @@ function Contact() {
 export default function Home() {
   return (
     <div className="experience-home">
-      <Scene id="top" index={0}><Hero /></Scene>
-      <Scene id="about" index={1}><About /></Scene>
-      <Scene id="work" index={2}><Work /></Scene>
-      <Scene id="contact" index={3}><Contact /></Scene>
+      <AnimeMotion />
+
+      <Scene id="top" index={0}>
+        <Hero />
+      </Scene>
+
+      <Scene id="about" index={1}>
+        <About />
+      </Scene>
+
+      <Scene id="work" index={2}>
+        <Work />
+      </Scene>
+
+      <Scene id="contact" index={3}>
+        <Contact />
+      </Scene>
     </div>
   )
 }
