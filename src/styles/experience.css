@@ -33,3 +33,28 @@ body:has(.experience-home)::after {
   z-index: 2;
   isolation: isolate;
 }
+/* Homepage typography isolation */
+.experience-home {
+  font-family: var(--exp-body);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--exp-paper);
+}
+
+.experience-home h1,
+.experience-home h2,
+.experience-home h3,
+.experience-home h4,
+.experience-home p,
+.experience-home a,
+.experience-home button {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.experience-home h1,
+.experience-home h2,
+.experience-home h3 {
+  line-height: 1.1;
+}
