@@ -177,7 +177,7 @@ export default function App() {
             <div className="hero-portrait-wrap">
               <div className="portrait-frame">
                 <img
-                  src={`${BASE_URL}images/${usePortraitPlaceholder ? "portrait-placeholder.svg" : "mohit-portrait.webp"}`}
+                  src={`${BASE_URL}images/${usePortraitPlaceholder ? "portrait-placeholder.svg" : "mohit-portrait.png"}`}
                   alt="Portrait of Mohit Singh Jadon wearing transparent-frame glasses"
                   onError={() => setUsePortraitPlaceholder(true)}
                   fetchPriority="high"
